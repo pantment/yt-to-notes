@@ -1,0 +1,11 @@
+channels:
+- name: hubermanlab
+  url: https://www.youtube.com/@hubermanlab
+  channel_id: UC2D2CMWXMOVWx7giW1n3LIg
+  tags:
+  - health
+- name: MachineLearningStreetTalk
+  url: https://www.youtube.com/@MachineLearningStreetTalk
+  channel_id: UCMLtBahI5DMrt0NPvDSoIRQ
+  tags:
+  - machine-learning

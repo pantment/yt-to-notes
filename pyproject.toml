@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-summarizer-bot"
+version = "0.1.0"
+description = "YouTube transcript summarizer that writes Obsidian-friendly notes"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "feedparser>=6.0.12",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "requests>=2.33.0",
+    "youtube-transcript-api>=1.2.4",
+]
+
+[project.scripts]
+yt-summarizer = "youtube_summarizer_bot.main:main"
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["youtube_summarizer_bot*"]
