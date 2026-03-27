@@ -1,5 +1,7 @@
 # YouTube to Notes
 
+![YouTube to Notes Logo](logo.png)
+
 Python CLI app that processes configured YouTube channels and writes Obsidian-friendly markdown notes from transcript summaries.
 
 ## What It Does
@@ -18,7 +20,10 @@ Python CLI app that processes configured YouTube channels and writes Obsidian-fr
 
 ```bash
 OPENROUTER_API_KEY=your_key_here
+YOUTUBE_WEB_API_KEY=your_youtube_web_key_here
 ```
+
+`YOUTUBE_WEB_API_KEY` is optional. If omitted, resolver falls back to direct HTML parsing only.
 
 2. Install dependencies (example with `uv`):
 

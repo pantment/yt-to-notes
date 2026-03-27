@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 
@@ -22,7 +23,10 @@ class ChannelResolver:
     YOUTUBEI_RESOLVE_URL = (
         "https://www.youtube.com/youtubei/v1/navigation/resolve_url"
     )
-    YOUTUBEI_WEB_API_KEY = "AIzaSyA8eiZmM1FaDVjRy-df2KTyQ_vz_yYM39w"
+
+    def __init__(self) -> None:
+        raw_key = os.getenv("YOUTUBE_WEB_API_KEY", "").strip()
+        self.youtubei_web_api_key = raw_key or None
 
     def resolve(self, url: str) -> ResolvedChannel:
         direct_match = self.CHANNEL_ID_PATTERN.search(url)
@@ -54,9 +58,12 @@ class ChannelResolver:
         return ResolvedChannel(channel_id=page_match.group(1), inferred_name=inferred_name)
 
     def _resolve_via_youtubei(self, url: str) -> ResolvedChannel | None:
+        if not self.youtubei_web_api_key:
+            return None
+
         try:
             response = requests.post(
-                f"{self.YOUTUBEI_RESOLVE_URL}?key={self.YOUTUBEI_WEB_API_KEY}",
+                f"{self.YOUTUBEI_RESOLVE_URL}?key={self.youtubei_web_api_key}",
                 json={
                     "context": {
                         "client": {
