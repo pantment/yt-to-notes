@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from youtube_summarizer_bot.state import StateManager
+from youtube_to_notes.state import StateManager
 
 
 class StateManagerTests(unittest.TestCase):

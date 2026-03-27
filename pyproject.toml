@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "youtube-summarizer-bot"
+name = "youtube-to-notes"
 version = "0.1.0"
-description = "YouTube transcript summarizer that writes Obsidian-friendly notes"
+description = "YouTube to Notes CLI for transcript-based Obsidian exports"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-yt-summarizer = "youtube_summarizer_bot.main:main"
+yt-notes = "youtube_to_notes.main:main"
 
 [tool.uv]
 package = true
@@ -27,4 +27,4 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["youtube_summarizer_bot*"]
+include = ["youtube_to_notes*"]

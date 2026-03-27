@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from youtube_summarizer_bot.config_manager import ChannelConfig, ConfigManager
+from youtube_to_notes.config_manager import ChannelConfig, ConfigManager
 
 
 class ConfigManagerTests(unittest.TestCase):

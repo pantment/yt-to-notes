@@ -174,7 +174,7 @@ wheels = [
 ]
 
 [[package]]
-name = "youtube-summarizer-bot"
+name = "youtube-to-notes"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

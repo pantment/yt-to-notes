@@ -1,4 +1,4 @@
-"""YouTube summarizer bot package."""
+"""YouTube to Notes package."""
 
 __all__ = ["__version__"]
 

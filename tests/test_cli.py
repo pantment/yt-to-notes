@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from youtube_summarizer_bot.cli import build_parser
+from youtube_to_notes.cli import build_parser
 
 
 class CliParserTests(unittest.TestCase):

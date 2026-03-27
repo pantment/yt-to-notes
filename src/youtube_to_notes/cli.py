@@ -11,7 +11,7 @@ from .writer import Writer
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="YouTube Summarizer Bot")
+    parser = argparse.ArgumentParser(description="YouTube to Notes")
     subparsers = parser.add_subparsers(dest="command")
 
     run_parser = subparsers.add_parser("run", help="Run the processing pipeline")

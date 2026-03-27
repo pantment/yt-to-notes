@@ -9,7 +9,7 @@ Python CLI app that processes configured YouTube channels and writes Obsidian-fr
 - Reads channel feeds
 - Fetches transcripts
 - Summarizes transcripts
-- Writes markdown notes under `notes/`
+- Writes markdown notes to an export directory (`notes/` by default)
 - Tracks processed videos and channel resolution cache in `data/state.json`
 
 ## Setup
@@ -37,7 +37,7 @@ Run with Python (inside the project venv):
 Or via uv-installed script (recommended):
 
 ```bash
-uv run yt-summarizer <command>
+uv run yt-notes <command>
 ```
 
 ### `run`
@@ -45,8 +45,8 @@ uv run yt-summarizer <command>
 Process all configured channels.
 
 ```bash
-uv run yt-summarizer run
-uv run yt-summarizer run --notes-dir ~/ObsidianVault/YoutubeNotes
+uv run yt-notes run
+uv run yt-notes run --notes-dir ~/ObsidianVault/YoutubeNotes
 ```
 
 ### `init-export [--path ...]`
@@ -54,9 +54,11 @@ uv run yt-summarizer run --notes-dir ~/ObsidianVault/YoutubeNotes
 Initialize a notes export folder for Obsidian integration.
 
 ```bash
-uv run yt-summarizer init-export
-uv run yt-summarizer init-export --path ~/ObsidianVault/YoutubeNotes
+uv run yt-notes init-export
+uv run yt-notes init-export --path ~/ObsidianVault/YoutubeNotes
 ```
+
+This command creates the folder (if missing) and adds a `.gitkeep` file.
 
 ### `add-channel <url> [--tags ...] [--name ...]`
 
@@ -67,8 +69,8 @@ Adds a channel entry to `data/channels.yaml`.
 - Prevents duplicates by URL or channel ID
 
 ```bash
-uv run yt-summarizer add-channel https://www.youtube.com/@hubermanlab --tags health neuroscience
-uv run yt-summarizer add-channel https://www.youtube.com/@example --name "Example Channel"
+uv run yt-notes add-channel https://www.youtube.com/@hubermanlab --tags health neuroscience
+uv run yt-notes add-channel https://www.youtube.com/@example --name "Example Channel"
 ```
 
 ### `list-channels`
@@ -76,7 +78,7 @@ uv run yt-summarizer add-channel https://www.youtube.com/@example --name "Exampl
 List configured channels.
 
 ```bash
-uv run yt-summarizer list-channels
+uv run yt-notes list-channels
 ```
 
 ### `remove-channel <name|url|channel_id>`
@@ -84,14 +86,14 @@ uv run yt-summarizer list-channels
 Remove a channel by name, URL, or channel ID.
 
 ```bash
-uv run yt-summarizer remove-channel huberman
-uv run yt-summarizer remove-channel https://www.youtube.com/@hubermanlab
+uv run yt-notes remove-channel huberman
+uv run yt-notes remove-channel https://www.youtube.com/@hubermanlab
 ```
 
 ## Project Structure
 
 ```text
-src/youtube_summarizer_bot/   # application package
+src/youtube_to_notes/   # application package
 main.py                       # thin local runner wrapper
 data/                         # channels/state persistence
 notes/                        # generated markdown notes
